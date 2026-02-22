@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Plataforma de cursos online para aprender a programar."
+    />
+    <link rel="stylesheet" href="./src/css/estilo.css" />
+    <title>DevAcademy</title>
+  </head>
+  <body>
+    <header class="main-nav">
+      <div class="nav-content">
+        <div class="logo">DevAcademy</div>
+
+        <button
+          class="hamburger"
+          id="btnMenu"
+          aria-expanded="false"
+          aria-label="Abrir Menu"
+        >
+          <span class="line"></span>
+          <span class="line"></span>
+          <span class="line"></span>
+        </button>
+
+        <nav class="nav-links" id="menuLinks">
+          <ul>
+            <li><a href="#">Cursos</a></li>
+            <li><a href="#">Mentoria</a></li>
+            <li><a href="#">Comunidade</a></li>
+            <li><a href="#">Entrar</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="header-filter">
+        <input
+          type="text"
+          id="filter-input"
+          placeholder="Buscar tecnologia (ex: Typescript)..."
+          aria-label="Filtrar cursos"
+        />
+      </section>
+      <div id="cursosGrid">
+        <p>Carregando...</p>
+      </div>
+    </main>
+
+    <footer class="rodape">
+      <div>
+        <h4 class="logo-branca">Dev<span class="logo-azul">Academy</span></h4>
+        <p>
+          Acelerando carreiras tech com foco no que o mercado realmente pede.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="letra-azul">Explorar</h4>
+        <ul>
+          <li><a href="#">Cursos</a></li>
+          <li><a href="#">Mentoria</a></li>
+          <li><a href="#">Comunidade</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="letra-azul">Newsletter</h4>
+        <div class="rodape-newsletter">
+          <input type="text" placeholder="E-mail" />
+          <button>OK</button>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./src/js/script.js"></script>
+  </body>
+</html>

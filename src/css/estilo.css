@@ -1,0 +1,356 @@
+/* 1. TOKENS DE DESIGN (Variáveis) */
+:root {
+  --primary-gold: #c5a059;
+  --text-main: #f1f5f9;
+  --text-dim: #94a3b8;
+
+  --dark-navy: #0f172a;
+  --azul-claro: #00f2ff;
+  --card-bg: #1e293b;
+  --branco: #f8fafc;
+
+  /* RESPONSIVIDADE AVANÇADA: Espaçamentos fluídos */
+  --padding-container: clamp(1rem, 5vw, 3rem);
+}
+
+body {
+  background-color: var(--dark-navy);
+  color: var(--branco);
+  font-family:
+    "Inter",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  padding: var(--padding-container);
+}
+
+.logo {
+  color: var(--azul-claro);
+  font-size: 32px;
+  font-weight: 700;
+}
+
+/* 3. FILTRO (Mobile First) */
+.header-filter {
+  text-align: center;
+  margin: 1.5rem 0 2rem 0;
+  max-width: 100%;
+}
+
+#filter-input {
+  display: block;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  background: var(--card-bg);
+  border: 2px solid #334155;
+  border-radius: 5px;
+  color: white;
+  font-size: 1rem;
+  box-sizing: border-box;
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+
+#filter-input:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(197, 160, 89, 0.2);
+}
+
+/* 4. GRID DE CURSOS (Responsividade Avançada) */
+#cursosGrid {
+  display: grid;
+  /* O Grid se auto-ajusta: mínimo de 280px por card ou 100% no mobile */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 2rem;
+}
+
+/* 5. CARD DO CURSO (Implementação do HTML do TS) */
+.plan-card {
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid transparent;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease;
+  animation: fadeIn 0.5s ease forwards;
+}
+
+.label {
+  background: var(--azul-claro);
+  color: var(--dark-navy);
+  padding: 0.3rem 0.8rem;
+  border-radius: 16px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.card-header h3 {
+  margin: 1.5rem 0 0 0;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.card-body p {
+  margin: 0.5rem 0 0 0;
+  font-size: 1rem;
+  color: var(--branco);
+}
+
+/* 6. BOTÃO E INTERAÇÃO */
+.btn-primary {
+  margin: 1.5rem 0 0 0;
+  background: transparent;
+  color: var(--azul-claro);
+  border: 2px solid var(--azul-claro);
+  padding: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: filter 0.2s;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.2);
+}
+
+/* Estilos da Navegação */
+.main-nav {
+  background: var(--dark-navy);
+  padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--padding-container);
+}
+
+/* Botão Hambúrguer (Mobile First) */
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  z-index: 101;
+}
+
+.line {
+  width: 30px;
+  height: 3px;
+  background: var(--azul-claro);
+  transition: 0.3s;
+}
+
+/* Menu Mobile (Escondido) */
+.nav-links {
+  position: fixed;
+  top: 0;
+  right: -100%; /* Fora da tela */
+  width: 80%;
+  height: 100vh;
+  background: var(--card-bg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: 0.4s ease-in-out;
+}
+
+.nav-links.active {
+  right: 0; /* Desliza para dentro */
+}
+
+.nav-links ul {
+  list-style: none;
+  text-align: center;
+}
+
+.nav-links li {
+  margin: 2rem 0;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-size: 1.5rem;
+}
+
+/* Rodapé - oculto no mobile */
+.rodape {
+  display: none;
+}
+
+/* RESPONSIVIDADE AVANÇADA (Desktop) */
+@media (min-width: 768px) {
+  .hamburger {
+    display: none;
+  } /* Esconde o botão no PC */
+
+  .nav-links {
+    position: static;
+    width: auto;
+    height: auto;
+    background: none;
+    transition: none;
+  }
+
+  .nav-links ul {
+    display: flex;
+    gap: 2rem;
+  }
+
+  .nav-links a {
+    font-size: 1rem;
+  }
+
+  /* Rodapé aparece no desktop */
+  .rodape {
+    display: flex;
+    justify-content: center;
+    gap: 6rem;
+    align-items: flex-start;
+    padding: 3rem var(--padding-container);
+    margin-top: 3rem;
+    background: var(--card-bg);
+    border-top: 1px solid #334155;
+  }
+}
+
+/* Animação do Hambúrguer para X */
+.hamburger.open .line:nth-child(1) {
+  transform: translateY(9px) rotate(45deg);
+}
+.hamburger.open .line:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.open .line:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
+}
+
+/* Estilos internos do rodapé */
+.rodape h4 {
+  margin: 0 0 1rem 0;
+}
+
+.rodape p {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  max-width: 220px;
+}
+
+.rodape ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.rodape ul a {
+  color: var(--branco);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.2s;
+}
+
+.rodape ul a:hover {
+  color: var(--azul-claro);
+}
+
+.rodape-newsletter {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.rodape-newsletter input {
+  padding: 0.6rem 1rem;
+  background: var(--dark-navy);
+  border: 1px solid #334155;
+  border-radius: 4px;
+  color: var(--branco);
+  font-size: 0.9rem;
+  width: 180px;
+}
+
+.rodape-newsletter button {
+  padding: 0.6rem 1.2rem;
+  background: var(--azul-claro);
+  color: var(--dark-navy);
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.rodape-newsletter button:hover {
+  opacity: 0.85;
+}
+
+.letra-azul {
+  color: var(--azul-claro);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.75rem;
+}
+
+.logo-branca {
+  color: var(--branco);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 0 1rem 0;
+}
+
+.logo-azul {
+  color: var(--azul-claro);
+}
+
+/* 7. PROGRESSIVE ENHANCEMENT
+constrói uma base que funcione em qualquer navegador (mesmo os antigos ou com JS desativado) e "melhorar" a 
+experiência com recursos avançados de CSS e JavaScript apenas para navegadores que os suportam.
+*/
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Efeito de hover apenas para dispositivos com mouse */
+@media (hover: hover) {
+  .plan-card:hover {
+    transform: translateY(-8px);
+    border: 1px solid var(--azul-claro);
+  }
+}
+
+/* Ajuste para telas muito pequenas */
+@media (max-width: 350px) {
+  .plan-card {
+    padding: 1rem;
+  }
+}

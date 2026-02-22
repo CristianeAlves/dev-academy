@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "nivel": "INICIANTE",
+    "nome": "TypeScript Fundamentals",
+    "descricao": "Linguagens: Domine a tipagem estática."
+  },
+  {
+    "id": 2,
+    "nivel": "AVANÇADO",
+    "nome": "Arquitetura Clean",
+    "descricao": "Arquitetura: Sistemas escaláveis e robustos."
+  },
+  {
+    "id": 3,
+    "nivel": "INTERMEDIÁRIO",
+    "nome": "CSS Moderno",
+    "descricao": "Frontend: Layouts com Grid e Flexbox."
+  },
+  {
+    "id": 4,
+    "nivel": "AVANÇADO",
+    "nome": "Node.js Enterprise",
+    "descricao": "Backend: APIs escaláveis com padrões de mercado."
+  },
+  {
+    "id": 5,
+    "nivel": "INICIANTE",
+    "nome": "JavaScript Essentials",
+    "descricao": "Linguagens: Fundamentos da web moderna."
+  },
+  {
+    "id": 6,
+    "nivel": "INTERMEDIÁRIO",
+    "nome": "React.js Completo",
+    "descricao": "Frontend: Construa interfaces reativas e performáticas."
+  },
+  {
+    "id": 7,
+    "nivel": "INICIANTE",
+    "nome": "Git e GitHub",
+    "descricao": "DevOps: Controle de versão e colaboração."
+  },
+  {
+    "id": 8,
+    "nivel": "AVANÇADO",
+    "nome": "Microservices com Docker",
+    "descricao": "Backend: Arquitetura distribuída e containerização."
+  },
+  {
+    "id": 9,
+    "nivel": "INTERMEDIÁRIO",
+    "nome": "PostgreSQL Avançado",
+    "descricao": "Banco de Dados: Otimização e performance."
+  },
+  {
+    "id": 10,
+    "nivel": "INICIANTE",
+    "nome": "Python para Iniciantes",
+    "descricao": "Linguagens: Lógica de programação aplicada."
+  },
+  {
+    "id": 11,
+    "nivel": "AVANÇADO",
+    "nome": "Kubernetes na Prática",
+    "descricao": "DevOps: Orquestração de containers em produção."
+  },
+  {
+    "id": 12,
+    "nivel": "INTERMEDIÁRIO",
+    "nome": "Next.js e SSR",
+    "descricao": "Frontend: Renderização server-side com React."
+  }
+]
